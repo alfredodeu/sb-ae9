@@ -63,6 +63,7 @@ git push --force-with-lease alfredodeu fedora45-kernel7.3
 
 - Eigener Fork: https://github.com/alfredodeu/sb-ae9, Branch `fedora45-kernel7.3`
 - Original: https://github.com/DarkNikGr/sb-ae9 (Remote `origin`), eigener Fork = Remote `alfredodeu`
+- Pull Request an den Entwickler: https://github.com/DarkNikGr/sb-ae9/pull/5 (Branch `kernel-7.3`, nur Treiber-Anpassung). Wird er übernommen, braucht es den eigenen Branch für den Treiber nicht mehr, dann einfach `git rebase origin/main`.
 - Der Branch enthält die Kernel-7.3-Anpassung und den Ordner `fedora-setup/` (Anleitung, Setup- und Prüfskript).
 - Wenn alles kaputt ist: `git clone -b fedora45-kernel7.3 https://github.com/alfredodeu/sb-ae9 ~/src/sb-ae9`, dann `sudo bash ~/src/sb-ae9/fedora-setup/ae9-setup.sh`.
 - Nach eigenen Änderungen: `git commit -am "…"` und `git push alfredodeu fedora45-kernel7.3`.
