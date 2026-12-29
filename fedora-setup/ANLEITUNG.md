@@ -36,19 +36,23 @@ Zuerst `ae9-check.sh` laufen lassen. Meist liegt es an einem neuen Kernel.
 
 DKMS baut den Treiber bei jedem neuen Kernel automatisch neu. Weil meine Anpassung auf 7.3.10 zugeschnitten ist, kann das bei einem neuen Kernel scheitern.
 
-1. Den alten Kernel im Boot-Menü (GRUB) auswählen, dann geht der Ton sofort wieder.
-2. Fehler ansehen:
+**Achtung:** Scheitert der Build, lädt der neue Kernel den normalen Fedora-Treiber. Der kann den Rechner mit eingebauter AE-9 hart einfrieren, auch schon beim Booten. Nach einem Kernel-Update deshalb am besten **vor** dem Neustart `dkms status` aufrufen: Für den neuen Kernel muss dort `installed` stehen.
+
+1. Den alten Kernel im Boot-Menü (GRUB) auswählen, dann geht der Ton sofort wieder. Ist der Rechner eingefroren, vorher ganz ausschalten. Den neuen Kernel erst wieder starten, wenn Schritt 4 geklappt hat.
+2. Fehler ansehen. `<neuer-kernel>` durch die Version aus `ls /lib/modules` ersetzen, nicht `$(uname -r)` nehmen, denn das ist jetzt der alte Kernel:
    ```
    dkms status
-   sudo dkms build sb-ae9/0.1.0 -k $(uname -r)
+   sudo dkms build sb-ae9/0.1.0 -k <neuer-kernel>
    ```
    Der Build-Log steht unter `/var/lib/dkms/sb-ae9/0.1.0/build/make.log`.
 3. Wenn der Build einen Fehler zeigt, muss der Code an den neuen Kernel angepasst werden. Claude Code fragen: „Der AE-9-Treiber baut nicht für Kernel X, bitte anpassen“, und den make.log zeigen.
-4. Danach neu installieren:
+4. Danach neu installieren. Das Setup-Skript baut nur für den laufenden Kernel und entfernt den Treiber für alle anderen, deshalb den neuen Kernel eigens nachziehen:
    ```
    sudo bash ~/src/ae9-setup.sh
+   sudo dkms install sb-ae9/0.1.0 -k <neuer-kernel> --force
+   dkms status
    ```
-   und neu starten.
+   Erst neu starten, wenn für den neuen Kernel `installed` angezeigt wird.
 
 Gibt es eine neue Version des Treibers bei DarkNikGr, kann man die eigene Anpassung darauf setzen:
 ```
