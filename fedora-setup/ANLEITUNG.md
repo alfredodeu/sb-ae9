@@ -65,7 +65,14 @@ git push --force-with-lease alfredodeu fedora45-kernel7.3
 - Original: https://github.com/DarkNikGr/sb-ae9 (Remote `origin`), eigener Fork = Remote `alfredodeu`
 - Pull Request an den Entwickler: https://github.com/DarkNikGr/sb-ae9/pull/5 (Branch `kernel-7.3`, nur Treiber-Anpassung). Wird er übernommen, braucht es den eigenen Branch für den Treiber nicht mehr, dann einfach `git rebase origin/main`.
 - Der Branch enthält die Kernel-7.3-Anpassung und den Ordner `fedora-setup/` (Anleitung, Setup- und Prüfskript).
-- Wenn alles kaputt ist: `git clone -b fedora45-kernel7.3 https://github.com/alfredodeu/sb-ae9 ~/src/sb-ae9`, dann `sudo bash ~/src/sb-ae9/fedora-setup/ae9-setup.sh`.
+- Wenn alles kaputt ist, neu klonen. `-o alfredodeu` und `git remote add` sorgen dafür, dass die Remotes so heißen wie oben:
+  ```
+  git clone -o alfredodeu -b fedora45-kernel7.3 https://github.com/alfredodeu/sb-ae9 ~/src/sb-ae9
+  cd ~/src/sb-ae9
+  git remote add origin https://github.com/DarkNikGr/sb-ae9
+  git fetch origin
+  sudo bash ~/src/sb-ae9/fedora-setup/ae9-setup.sh
+  ```
 - Nach eigenen Änderungen: `git commit -am "…"` und `git push alfredodeu fedora45-kernel7.3`.
 
 ### Fall 2: Treiber läuft, aber kein Ton / falscher Ausgang
@@ -94,11 +101,26 @@ Ist der Installer weg: auf support.creative.com „Sound Blaster Command“ für
 
 ### Notfall: Treiber ganz entfernen
 
+**Achtung:** Der normale Fedora-Treiber kann den Rechner mit eingebauter AE-9 hart einfrieren, auch schon beim Booten. Nach dem Entfernen deshalb nicht einfach neu starten.
+
 ```
 cd ~/src/sb-ae9
 sudo ./uninstall.sh
 ```
-Nach dem Neustart läuft wieder der normale Fedora-Treiber. Die Karte spielt dann aber kaum oder gar keinen Ton.
+
+Danach eine der beiden Möglichkeiten:
+
+- **Karte ausbauen:** Rechner herunterfahren, vom Strom trennen und die AE-9 ausbauen. Anderer Ton (Mainboard, HDMI) läuft dann normal weiter.
+- **Karte bleibt drin:** vor dem Neustart den HDA-Treiber sperren. Das schaltet auch den Ton von Mainboard und HDMI ab, sofern er über `snd_hda_intel` läuft:
+  ```
+  sudo grubby --update-kernel=ALL --args="module_blacklist=snd_hda_intel"
+  ```
+  Vor einer neuen Installation des AE-9-Treibers oder nach dem Ausbau der Karte wieder aufheben:
+  ```
+  sudo grubby --update-kernel=ALL --remove-args="module_blacklist=snd_hda_intel"
+  ```
+
+Friert der Rechner schon beim Booten ein: im GRUB-Menü `e` drücken, an die Zeile mit `linux` hinten `module_blacklist=snd_hda_intel` anhängen und mit Strg+X starten. Das gilt nur für diesen einen Start.
 
 ## Diagnose für Fehlerberichte
 
