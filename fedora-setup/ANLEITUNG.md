@@ -82,7 +82,7 @@ git push --force-with-lease alfredodeu fedora45-kernel7.3
 ### Fall 2: Treiber läuft, aber kein Ton / falscher Ausgang
 
 - In den Systemeinstellungen unter Ton „Sound Blaster AE-9 Output“ als Ausgabe wählen.
-- Am Bedienmodul (ACM) den Lautstärkeknopf 1,5–3 Sekunden gedrückt halten, um zwischen Kopfhörer (`-HP-`) und Lautsprecher (`-SP-`) umzuschalten. Kurzer Druck = Stumm (`MUTE`).
+- Am Bedienmodul (ACM) den Lautstärkeknopf mindestens 1,5 Sekunden gedrückt halten, um zwischen Kopfhörer (`-HP-`) und Lautsprecher (`-SP-`) umzuschalten. Kurzer Druck = Stumm (`MUTE`).
 - In `ae9-fx` Ausgang und Lautstärke prüfen.
 - Dienste neu starten:
   ```
